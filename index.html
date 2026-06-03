@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessor Profile — IQA Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #1B2A4A;
+    --navy2:  #243660;
+    --gold:   #C9A84C;
+    --gold2:  #e8c46a;
+    --white:  #FFFFFF;
+    --bg:     #F0F2F7;
+    --surface:#FFFFFF;
+    --border: #D0D5E3;
+    --text:   #1B2A4A;
+    --muted:  #6b748a;
+    --green-bg: #D4EDDA; --green-txt: #1a5c2e; --green-bd: #A8D5B5;
+    --amber-bg: #FFF3CD; --amber-txt: #7D5A00; --amber-bd: #FFDCA0;
+    --red-bg:   #F8D7DA; --red-txt:   #842029; --red-bd:   #F5C2C7;
+    --input-bg: #f7f8fc;
+    --input-focus: #e8ecf6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(27,42,74,0.25);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    gap: 16px;
+  }
+  .header-brand { display: flex; align-items: center; gap: 16px; }
+  .header-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    color: var(--white);
+    font-size: 20px;
+    letter-spacing: 0.3px;
+  }
+  .header-sub {
+    color: var(--gold2);
+    font-size: 12px;
+    font-weight: 300;
+    margin-top: 1px;
+    letter-spacing: 0.5px;
+  }
+  .header-actions { display: flex; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s;
+    border: none;
+    text-decoration: none;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); color: var(--gold); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(201,168,76,0.35); }
+  .btn-danger { background: #dc2626; color: white; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn svg { width: 15px; height: 15px; }
+
+  /* ── MAIN ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-label { font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; min-width: 100px; }
+  .progress-track { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); border-radius: 99px; transition: width .5s ease; }
+  .progress-pct { font-size: 13px; font-weight: 700; color: var(--navy); min-width: 36px; text-align: right; }
+
+  /* ── SECTIONS ── */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .section:hover { box-shadow: 0 4px 20px rgba(27,42,74,0.08); }
+
+  .section-header {
+    background: var(--navy);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header-left { display: flex; align-items: center; gap: 14px; }
+  .section-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 11px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    color: var(--white);
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+  .section-toggle {
+    color: rgba(255,255,255,0.5);
+    font-size: 20px;
+    transition: transform .25s;
+    line-height: 1;
+  }
+  .section.collapsed .section-toggle { transform: rotate(-90deg); }
+  .section-body { padding: 24px; }
+  .section.collapsed .section-body { display: none; }
+
+  /* ── FIELD GRID ── */
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field-grid.single { grid-template-columns: 1fr; }
+  .field-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group.span2 { grid-column: span 2; }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  label .req { color: var(--gold); margin-left: 2px; }
+
+  input[type=text], input[type=date], input[type=number], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--input-bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color .15s, background .15s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    background: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(27,42,74,0.08);
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+  input[type=date] { cursor: pointer; }
+
+  .field-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ── RAG KEY ── */
+  .rag-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .rag-pill {
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1.5px solid;
+  }
+  .rag-pill.green { background: var(--green-bg); border-color: var(--green-bd); }
+  .rag-pill.amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+  .rag-pill.red   { background: var(--red-bg);   border-color: var(--red-bd);   }
+  .rag-pill-title { font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+  .rag-pill.green .rag-pill-title { color: var(--green-txt); }
+  .rag-pill.amber .rag-pill-title { color: var(--amber-txt); }
+  .rag-pill.red   .rag-pill-title { color: var(--red-txt);   }
+  .rag-pill p { font-size: 12px; color: #444; line-height: 1.5; }
+
+  /* ── CRITERIA TABLE ── */
+  .criteria-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .criteria-table thead tr { background: var(--navy); color: white; }
+  .criteria-table th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .criteria-table th.green-h { background: #2d7a3a; }
+  .criteria-table th.amber-h { background: #9a6e00; }
+  .criteria-table th.red-h   { background: #a01e25; }
+  .criteria-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .criteria-table tr:last-child td { border-bottom: none; }
+  .criteria-table tr:nth-child(even) td:first-child { background: #f8f9fd; }
+
+  .green-cell { background: var(--green-bg); color: var(--green-txt); font-size: 12px; }
+  .amber-cell { background: var(--amber-bg); color: var(--amber-txt); font-size: 12px; }
+  .red-cell   { background: var(--red-bg);   color: var(--red-txt);   font-size: 12px; }
+
+  /* RAG selector */
+  .rag-select {
+    appearance: none;
+    -webkit-appearance: none;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 32px 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    min-width: 110px;
+    transition: all .15s;
+  }
+  .rag-select.green { background-color: var(--green-bg); border-color: var(--green-bd); color: var(--green-txt); }
+  .rag-select.amber { background-color: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-txt); }
+  .rag-select.red   { background-color: var(--red-bg);   border-color: var(--red-bd);   color: var(--red-txt);   }
+  .rag-select.unset { background-color: #f0f2f7; border-color: var(--border); color: var(--muted); }
+
+  /* ── OVERALL RAG BANNER ── */
+  .rag-banner {
+    border-radius: 10px;
+    padding: 22px 28px;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    transition: all .3s;
+  }
+  .rag-banner.green { background: var(--green-bg); border-color: var(--green-bd); }
+  .rag-banner.amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+  .rag-banner.red   { background: var(--red-bg);   border-color: var(--red-bd);   }
+  .rag-banner.unset { background: #f0f2f7; border-color: var(--border); }
+  .rag-icon { font-size: 36px; line-height: 1; flex-shrink: 0; }
+  .rag-text-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .rag-text-val { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--navy); }
+  .rag-banner.green .rag-text-val { color: var(--green-txt); }
+  .rag-banner.amber .rag-text-val { color: var(--amber-txt); }
+  .rag-banner.red   .rag-text-val { color: var(--red-txt);   }
+
+  /* ── SIGN-OFF GRID ── */
+  .signoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .signoff-box {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: var(--input-bg);
+  }
+  .signoff-box label { display: block; margin-bottom: 8px; }
+  .sig-line {
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    padding: 8px 0;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    pointer-events: none;
+    z-index: 9999;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* ── DOC REF ── */
+  .doc-ref {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin-top: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    @page { size: A4; margin: 14mm 12mm 14mm 12mm; }
+
+    body { background: white !important; font-size: 11pt; }
+
+    /* Hide interactive chrome */
+    .header-actions, .progress-bar, .section-toggle, .toast, .field-hint { display: none !important; }
+
+    /* Header */
+    .site-header { position: relative !important; box-shadow: none; }
+    .header-inner { padding: 10px 16px; }
+    .header-title { font-size: 16pt; }
+    .header-sub { font-size: 9pt; }
+
+    /* Sections — always expanded, no shadow */
+    .main { padding: 12px 0 0; max-width: 100%; }
+    .section { box-shadow: none !important; border: 1px solid #bbb !important; margin-bottom: 14px; page-break-inside: avoid; }
+    .section.collapsed .section-body { display: block !important; }
+    .section-header { background: #1B2A4A !important; padding: 9px 16px; }
+    .section-title { font-size: 12pt; }
+    .section-body { padding: 14px 16px; }
+
+    /* Field grids tighter */
+    .field-grid { gap: 10px; }
+    .field-group { gap: 4px; }
+
+    /* Replace inputs/selects/textareas with printed values */
+    input[type=text], input[type=date], input[type=number], textarea {
+      border: none !important;
+      border-bottom: 1px solid #999 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 4px 2px !important;
+      font-size: 10.5pt !important;
+      color: #111 !important;
+      min-height: unset !important;
+    }
+    textarea { resize: none !important; min-height: 40px !important; }
+
+    select {
+      border: none !important;
+      border-bottom: 1px solid #999 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      padding: 4px 2px !important;
+      font-size: 10.5pt !important;
+      color: #111 !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Keep RAG colours */
+    .rag-select.green { background-color: #D4EDDA !important; color: #1a5c2e !important; border-bottom-color: #A8D5B5 !important; padding: 4px 8px !important; border-radius: 4px !important; }
+    .rag-select.amber { background-color: #FFF3CD !important; color: #7D5A00 !important; border-bottom-color: #FFDCA0 !important; padding: 4px 8px !important; border-radius: 4px !important; }
+    .rag-select.red   { background-color: #F8D7DA !important; color: #842029 !important; border-bottom-color: #F5C2C7 !important; padding: 4px 8px !important; border-radius: 4px !important; }
+    .rag-select.unset { background-color: #f0f2f7 !important; color: #888 !important; padding: 4px 8px !important; border-radius: 4px !important; }
+
+    /* RAG banner + pills */
+    .rag-banner { padding: 12px 16px !important; margin-bottom: 14px !important; }
+    .rag-banner.green { background: #D4EDDA !important; border-color: #A8D5B5 !important; }
+    .rag-banner.amber { background: #FFF3CD !important; border-color: #FFDCA0 !important; }
+    .rag-banner.red   { background: #F8D7DA !important; border-color: #F5C2C7 !important; }
+    .rag-banner.unset { background: #f0f2f7 !important; }
+    .rag-icon { font-size: 24pt !important; }
+    .rag-text-val { font-size: 16pt !important; }
+    .rag-key { gap: 8px; margin-bottom: 14px; }
+    .rag-pill { padding: 10px 12px !important; }
+    .rag-pill.green { background: #D4EDDA !important; }
+    .rag-pill.amber { background: #FFF3CD !important; }
+    .rag-pill.red   { background: #F8D7DA !important; }
+
+    /* Criteria table */
+    .criteria-table th, .criteria-table td { padding: 7px 10px !important; font-size: 9.5pt !important; }
+    .criteria-table thead tr { background: #1B2A4A !important; }
+    .criteria-table th.green-h { background: #2d7a3a !important; }
+    .criteria-table th.amber-h { background: #9a6e00 !important; }
+    .criteria-table th.red-h   { background: #a01e25 !important; }
+    .green-cell { background: #D4EDDA !important; }
+    .amber-cell { background: #FFF3CD !important; }
+    .red-cell   { background: #F8D7DA !important; }
+    .criteria-table tr:nth-child(even) td:first-child { background: #f8f9fd !important; }
+
+    /* Sign-off */
+    .signoff-grid { gap: 10px; }
+    .signoff-box { border: 1px solid #ccc !important; background: #fafafa !important; padding: 10px 12px !important; }
+    .sig-line { border-bottom: 1px solid #888 !important; }
+
+    /* Footer */
+    .doc-ref { margin-top: 16px; border-top: 1px solid #ccc; padding-top: 8px; }
+
+    /* Page breaks */
+    #sec5 { page-break-before: always; }
+    #sec6 { page-break-before: auto; }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; padding: 16px 20px; }
+    .main { padding: 24px 16px 60px; }
+    .field-grid, .field-grid.three, .rag-key { grid-template-columns: 1fr; }
+    .field-grid .span2 { grid-column: span 1; }
+    .signoff-grid { grid-template-columns: 1fr; }
+    .criteria-table { font-size: 12px; }
+    .header-actions { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div>
+        <div class="header-title">Assessor Profile</div>
+        <div class="header-sub" id="headerSub">Internal Quality Assurance &nbsp;·&nbsp; Assessor Profiling Tool</div>
+      </div>
+      <span class="header-badge">IQA</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="clearForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        Clear
+      </button>
+      <button class="btn btn-outline" onclick="saveData()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Draft
+      </button>
+      <button class="btn btn-gold" onclick="printForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Export
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <span class="progress-label">Form completion</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+
+  <!-- ── SECTION 1: Assessor Details ── -->
+  <div class="section" id="sec1">
+    <div class="section-header" onclick="toggleSection('sec1')">
+      <div class="section-header-left">
+        <span class="section-num">1</span>
+        <span class="section-title">Assessor Details</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid" style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div class="field-group">
+          <label>College / Training Provider <span class="req">*</span></label>
+          <input type="text" id="f_college" placeholder="e.g. Guildford College, Weston College" oninput="updateHeaderSub(); updateProgress()">
+          <span class="field-hint">Appears in the header and footer of this document</span>
+        </div>
+        <div class="field-group">
+          <label>Curriculum Area <span class="req">*</span></label>
+          <input type="text" id="f_curriculum" placeholder="e.g. Engineering, Health & Social Care, Construction" oninput="updateHeaderSub(); updateProgress()">
+        </div>
+      </div>
+      <div class="field-grid single">
+        <div class="field-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="f_name" placeholder="Enter assessor's full legal name" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="field-grid" style="margin-top:18px">
+        <div class="field-group">
+          <label>Job Title / Role <span class="req">*</span></label>
+          <input type="text" id="f_jobtitle" placeholder="e.g. Lecturer, Assessor, Trainer" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Department / Team</label>
+          <input type="text" id="f_dept" placeholder="e.g. full team or sub-department name" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Start Date at College</label>
+          <input type="date" id="f_startdate" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Years in Current Role</label>
+          <input type="text" id="f_years" placeholder="e.g. 2 years" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Line Manager</label>
+          <input type="text" id="f_linemanager" placeholder="Name and job title" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>IQA Lead / Coordinator <span class="req">*</span></label>
+          <input type="text" id="f_iqa" placeholder="Name of assigned IQA" oninput="updateProgress()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Qualifications ── -->
+  <div class="section" id="sec2">
+    <div class="section-header" onclick="toggleSection('sec2')">
+      <div class="section-header-left">
+        <span class="section-num">2</span>
+        <span class="section-title">Teaching &amp; Assessing Qualifications</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Teaching Qualification</label>
+          <input type="text" id="f_teachqual" placeholder="e.g. PGCE, Cert Ed, PTLLS" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Awarding Body</label>
+          <input type="text" id="f_teachab" placeholder="e.g. City & Guilds, NCFE" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Assessor Award</label>
+          <input type="text" id="f_assessaward" placeholder="e.g. TAQA, D32/33, A1/A2" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Date Achieved</label>
+          <input type="date" id="f_assessdate" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>IQA Award (if applicable)</label>
+          <input type="text" id="f_iqaaward" placeholder="e.g. TAQA IQA, V1" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Date Achieved</label>
+          <input type="date" id="f_iqaawarddate" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="field-grid single" style="margin-top:18px">
+        <div class="field-group">
+          <label>Subject / Occupational Qualification(s)</label>
+          <textarea id="f_vocqual" placeholder="List relevant vocational qualifications held" oninput="updateProgress()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>CPD (last 12 months)</label>
+          <textarea id="f_cpd" placeholder="Summarise relevant CPD activities completed in the last 12 months" oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: Qualification Delivery ── -->
+  <div class="section" id="sec3">
+    <div class="section-header" onclick="toggleSection('sec3')">
+      <div class="section-header-left">
+        <span class="section-num">3</span>
+        <span class="section-title">Qualification(s) Being Assessed</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid single">
+        <div class="field-group">
+          <label>Qualification Title <span class="req">*</span></label>
+          <input type="text" id="f_qualtitle" placeholder="Full qualification title as per awarding body specification" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="field-grid" style="margin-top:18px">
+        <div class="field-group">
+          <label>Qualification Number (QN)</label>
+          <input type="text" id="f_qn" placeholder="e.g. 603/XXXX/X" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Level</label>
+          <select id="f_level" onchange="updateProgress()">
+            <option value="">Select level...</option>
+            <option>Level 1</option>
+            <option>Level 2</option>
+            <option>Level 3</option>
+            <option>Level 4</option>
+            <option>Level 5</option>
+            <option>Level 6</option>
+            <option>Level 7</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Awarding Body <span class="req">*</span></label>
+          <select id="f_ab" onchange="updateProgress()">
+            <option value="">Select awarding body...</option>
+            <option>City & Guilds</option>
+            <option>BTEC / Pearson</option>
+            <option>IMI Awards</option>
+            <option>NCFE</option>
+            <option>OCR</option>
+            <option>RSDC</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Cohort / Group</label>
+          <input type="text" id="f_cohort" placeholder="e.g. 24/25 L3 MV" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>No. of Active Learners</label>
+          <input type="number" id="f_learners" placeholder="e.g. 18" min="0" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Assessment Methods Used</label>
+          <input type="text" id="f_methods" placeholder="e.g. observation, portfolio, questioning" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="field-grid single" style="margin-top:18px">
+        <div class="field-group">
+          <label>Units / Components Assessed</label>
+          <textarea id="f_units" placeholder="List all units this assessor is responsible for assessing" oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: IQA Activity ── -->
+  <div class="section" id="sec4">
+    <div class="section-header" onclick="toggleSection('sec4')">
+      <div class="section-header-left">
+        <span class="section-num">4</span>
+        <span class="section-title">IQA Activity Summary</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field-group">
+          <label>Date of Last IQA Sample</label>
+          <input type="date" id="f_lastsample" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Sampling Method</label>
+          <input type="text" id="f_samplemethod" placeholder="e.g. file inspection, observation" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>No. of Samples (this year)</label>
+          <input type="number" id="f_numsamples" placeholder="Enter number" min="0" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>% of Work Sampled</label>
+          <input type="text" id="f_pctsampled" placeholder="Approximate %" oninput="updateProgress()">
+        </div>
+        <div class="field-group">
+          <label>Standardisation Attended?</label>
+          <select id="f_std" onchange="updateProgress()">
+            <option value="">Select...</option>
+            <option>Yes — full attendance</option>
+            <option>Yes — partial attendance</option>
+            <option>No — acceptable reason</option>
+            <option>No — unexplained absence</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>EV / EQA Visit Involved?</label>
+          <select id="f_ev" onchange="updateProgress()">
+            <option value="">Select...</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Pending</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-grid single" style="margin-top:18px">
+        <div class="field-group">
+          <label>Actions / Feedback from Last IQA</label>
+          <textarea id="f_lastactions" placeholder="Summarise key feedback points and any action required" oninput="updateProgress()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Actions Completed / Outstanding</label>
+          <textarea id="f_actionsupdate" placeholder="Record whether previous actions have been addressed" oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: RAG Rating ── -->
+  <div class="section" id="sec5">
+    <div class="section-header" onclick="toggleSection('sec5')">
+      <div class="section-header-left">
+        <span class="section-num">5</span>
+        <span class="section-title">RAG Rating &amp; Risk Assessment</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="rag-key">
+        <div class="rag-pill green">
+          <div class="rag-pill-title">🟢 Green — Low Risk</div>
+          <p>Assessor is experienced, qualifications current, IQA sampling satisfactory, no outstanding actions.</p>
+        </div>
+        <div class="rag-pill amber">
+          <div class="rag-pill-title">🟡 Amber — Medium Risk</div>
+          <p>Some concerns noted — e.g. new to role, outstanding actions, lower sampling coverage, CPD gaps.</p>
+        </div>
+        <div class="rag-pill red">
+          <div class="rag-pill-title">🔴 Red — High Risk</div>
+          <p>Significant concerns — e.g. assessment practice issues, qualification not current, repeated actions unaddressed.</p>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="criteria-table">
+          <thead>
+            <tr>
+              <th style="width:26%">Criteria</th>
+              <th class="green-h" style="width:16%">🟢 Green</th>
+              <th class="amber-h" style="width:16%">🟡 Amber</th>
+              <th class="red-h"   style="width:16%">🔴 Red</th>
+              <th style="width:13%">Rating</th>
+              <th style="width:13%">IQA Notes</th>
+            </tr>
+          </thead>
+          <tbody id="criteriaBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: Sign-Off ── -->
+  <div class="section" id="sec6">
+    <div class="section-header" onclick="toggleSection('sec6')">
+      <div class="section-header-left">
+        <span class="section-num">6</span>
+        <span class="section-title">Overall Judgement &amp; Sign-Off</span>
+      </div>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="rag-banner unset" id="overallBanner">
+        <div class="rag-icon" id="overallIcon">⬜</div>
+        <div>
+          <div class="rag-text-label">Overall RAG Rating</div>
+          <div class="rag-text-val" id="overallLabel">Not yet assessed</div>
+        </div>
+      </div>
+
+      <div class="field-grid" style="margin-bottom:18px">
+        <div class="field-group">
+          <label>Overall RAG Rating <span class="req">*</span></label>
+          <select id="f_overallrag" class="rag-select unset" onchange="updateOverallBanner(); updateProgress()">
+            <option value="">Select rating...</option>
+            <option value="green">🟢 Green — Low Risk</option>
+            <option value="amber">🟡 Amber — Medium Risk</option>
+            <option value="red">🔴 Red — High Risk</option>
+          </select>
+          <span class="field-hint">Based on criteria ratings in Section 5</span>
+        </div>
+        <div class="field-group">
+          <label>Review Date</label>
+          <input type="date" id="f_reviewdate" oninput="updateProgress()">
+        </div>
+        <div class="field-group span2">
+          <label>Overall Rationale / Summary</label>
+          <textarea id="f_rationale" placeholder="Provide a brief narrative justification for the rating awarded" oninput="updateProgress()" style="min-height:100px"></textarea>
+        </div>
+        <div class="field-group span2">
+          <label>Actions Required</label>
+          <textarea id="f_actions" placeholder="List any actions, targets or support agreed with assessor" oninput="updateProgress()"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Next Scheduled Sample</label>
+          <input type="date" id="f_nextsample" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <hr class="divider">
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);margin-bottom:16px">Signatures</p>
+
+      <div class="signoff-grid">
+        <div class="signoff-box">
+          <label>IQA Signature</label>
+          <input type="text" class="sig-line" id="f_iqasig" placeholder="Type name to confirm" oninput="updateProgress()">
+          <input type="date" style="margin-top:10px" id="f_iqasigdate" oninput="updateProgress()">
+        </div>
+        <div class="signoff-box">
+          <label>Assessor Signature</label>
+          <input type="text" class="sig-line" id="f_assessorsig" placeholder="Type name to confirm" oninput="updateProgress()">
+          <input type="date" style="margin-top:10px" id="f_assessorsigdate" oninput="updateProgress()">
+        </div>
+        <div class="signoff-box">
+          <label>Curriculum Coordinator / Head of Department</label>
+          <input type="text" class="sig-line" id="f_ccsig" placeholder="Type name to confirm" oninput="updateProgress()">
+          <input type="date" style="margin-top:10px" id="f_ccsigdate" oninput="updateProgress()">
+        </div>
+        <div class="signoff-box" style="background:#f8f9fd">
+          <label>Document Reference</label>
+          <input type="text" id="f_docref" value="IQA-AP-2025" oninput="updateProgress()">
+          <label style="margin-top:12px">Version</label>
+          <input type="text" id="f_version" value="v1.0" oninput="updateProgress()">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="doc-ref"><span id="footerCollege">IQA Assessor Profiling Tool</span> &nbsp;|&nbsp; Internal Quality Assurance &nbsp;|&nbsp; <span id="footerRef">IQA-AP-2025</span></p>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Saved</span>
+</div>
+
+<script>
+// ── CRITERIA DATA ───────────────────────────────────────────────
+const CRITERIA = [
+  {
+    label: "Teaching / Assessing Qualification",
+    g: "Current award held and verified",
+    a: "Award held but older / equivalent route",
+    r: "No award or not current"
+  },
+  {
+    label: "Occupational / Subject Knowledge",
+    g: "Relevant vocational qual & recent industry experience",
+    a: "Qualification held, limited recent experience",
+    r: "No relevant qualification or experience"
+  },
+  {
+    label: "CPD Currency",
+    g: "Meaningful CPD within last 12 months",
+    a: "CPD 12–24 months ago",
+    r: "No CPD in last 2+ years"
+  },
+  {
+    label: "Assessment Practice",
+    g: "Consistent, thorough, no concerns raised",
+    a: "Minor inconsistencies noted",
+    r: "Significant concerns or errors found"
+  },
+  {
+    label: "IQA Sampling Coverage",
+    g: "Meets or exceeds sampling target",
+    a: "Below target — known reason recorded",
+    r: "Well below target or no sampling completed"
+  },
+  {
+    label: "Actions from Previous IQA",
+    g: "All actions completed and evidenced",
+    a: "Some outstanding — in progress",
+    r: "No action taken or repeated actions"
+  },
+  {
+    label: "Standardisation Attendance",
+    g: "Attended all sessions this year",
+    a: "Missed one — good reason given",
+    r: "Non-attendance or repeated absence"
+  },
+  {
+    label: "Record Keeping & Documentation",
+    g: "Accurate, complete and submitted on time",
+    a: "Minor gaps — being addressed",
+    r: "Significant gaps or ongoing issues"
+  },
+  {
+    label: "Learner Achievement & Feedback",
+    g: "Strong outcomes, no complaints",
+    a: "Some learner concerns noted",
+    r: "Poor achievement rates or complaints received"
+  },
+  {
+    label: "Safeguarding & Compliance Training",
+    g: "Up to date with all mandatory training",
+    a: "Training due for renewal soon",
+    r: "Training overdue or not completed"
+  }
+];
+
+// ── BUILD CRITERIA TABLE ─────────────────────────────────────────
+function buildCriteria() {
+  const tbody = document.getElementById('criteriaBody');
+  CRITERIA.forEach((c, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:500;font-size:13px">${c.label}</td>
+      <td class="green-cell">${c.g}</td>
+      <td class="amber-cell">${c.a}</td>
+      <td class="red-cell">${c.r}</td>
+      <td>
+        <select class="rag-select unset" id="crit_${i}" onchange="updateCritRag(${i}); updateProgress()">
+          <option value="">— select —</option>
+          <option value="green">🟢 Green</option>
+          <option value="amber">🟡 Amber</option>
+          <option value="red">🔴 Red</option>
+        </select>
+      </td>
+      <td><input type="text" id="critnotes_${i}" placeholder="Add note…" style="font-size:12px" oninput="updateProgress()"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateCritRag(i) {
+  const sel = document.getElementById(`crit_${i}`);
+  sel.className = 'rag-select ' + (sel.value || 'unset');
+}
+
+// ── OVERALL BANNER ───────────────────────────────────────────────
+function updateOverallBanner() {
+  const sel = document.getElementById('f_overallrag');
+  const val = sel.value;
+  const banner = document.getElementById('overallBanner');
+  const icon   = document.getElementById('overallIcon');
+  const lbl    = document.getElementById('overallLabel');
+  const icons  = { green: '🟢', amber: '🟡', red: '🔴' };
+  const labels = { green: 'Green — Low Risk', amber: 'Amber — Medium Risk', red: 'Red — High Risk' };
+  banner.className = 'rag-banner ' + (val || 'unset');
+  icon.textContent  = icons[val]  ?? '⬜';
+  lbl.textContent   = labels[val] ?? 'Not yet assessed';
+  sel.className = 'rag-select ' + (val || 'unset');
+}
+
+// ── COLLAPSIBLE SECTIONS ─────────────────────────────────────────
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────
+const REQUIRED = ['f_college','f_curriculum','f_name','f_jobtitle','f_iqa','f_qualtitle','f_ab','f_overallrag','f_iqasig','f_assessorsig'];
+
+function updateHeaderSub() {
+  const college    = document.getElementById('f_college').value.trim();
+  const curriculum = document.getElementById('f_curriculum').value.trim();
+  const sub = document.getElementById('headerSub');
+  const footerCollege = document.getElementById('footerCollege');
+  if (college || curriculum) {
+    const parts = [college, curriculum].filter(Boolean);
+    sub.textContent = parts.join(' · ');
+    footerCollege.textContent = parts.join(' | ');
+  } else {
+    sub.textContent = 'Internal Quality Assurance · Assessor Profiling Tool';
+    footerCollege.textContent = 'IQA Assessor Profiling Tool';
+  }
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('input[type=text], input[type=date], input[type=number], select, textarea');
+  let filled = 0, total = 0;
+  all.forEach(el => {
+    if (el.id.startsWith('crit_') || el.id.startsWith('critnotes_') || el.id === 'f_docref' || el.id === 'f_version') return;
+    total++;
+    if (el.value && el.value.trim() !== '') filled++;
+  });
+  // also count criteria selects
+  CRITERIA.forEach((_, i) => {
+    total++;
+    if (document.getElementById(`crit_${i}`)?.value) filled++;
+  });
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent  = pct + '%';
+  // sync footer ref
+  const ref = document.getElementById('f_docref').value;
+  document.getElementById('footerRef').textContent = ref || 'IQA-AP-2025';
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────────────────
+function gatherData() {
+  const data = {};
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    if (el.id) data[el.id] = el.value;
+  });
+  return data;
+}
+
+function restoreData(data) {
+  Object.entries(data).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) { el.value = val; }
+  });
+  CRITERIA.forEach((_, i) => updateCritRag(i));
+  updateOverallBanner();
+  updateHeaderSub();
+  updateProgress();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('iqa_assessor_profile', JSON.stringify(gatherData()));
+    showToast('Draft saved to browser ✓');
+  } catch(e) {
+    showToast('Could not save — check browser settings');
+  }
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem('iqa_assessor_profile');
+    if (raw) { restoreData(JSON.parse(raw)); showToast('Draft restored ✓'); }
+  } catch(e) {}
+}
+
+function clearForm() {
+  if (!confirm('Clear all form data? This cannot be undone.')) return;
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    if (el.type === 'checkbox') el.checked = false;
+    else if (el.id !== 'f_docref' && el.id !== 'f_version') el.value = '';
+  });
+  CRITERIA.forEach((_, i) => {
+    document.getElementById(`crit_${i}`).className = 'rag-select unset';
+  });
+  updateOverallBanner();
+  updateProgress();
+  try { localStorage.removeItem('iqa_assessor_profile'); } catch(e) {}
+  showToast('Form cleared');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+// ── PRINT ────────────────────────────────────────────────────────
+function printForm() {
+  // Expand all collapsed sections
+  const collapsed = [];
+  document.querySelectorAll('.section.collapsed').forEach(s => {
+    collapsed.push(s.id);
+    s.classList.remove('collapsed');
+  });
+  // Small delay so layout reflows before print dialog
+  setTimeout(() => {
+    window.print();
+    // Restore collapsed state after dialog closes
+    setTimeout(() => {
+      collapsed.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('collapsed');
+      });
+    }, 500);
+  }, 120);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+buildCriteria();
+loadData();
+updateProgress();
+</script>
+</body>
+</html>
